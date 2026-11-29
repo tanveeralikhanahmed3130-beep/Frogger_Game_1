@@ -1,0 +1,11 @@
+[gd_scene format=3 uid="uid://7mdssssedlwu"]
+
+[ext_resource type="Script" uid="uid://b6mwob0glhvn5" path="res://Learning_Scripts/coding_4_data.gd" id="1_whwhx"]
+[ext_resource type="Texture2D" uid="uid://cwturxejg0ebu" path="res://icon.svg" id="2_cfiwm"]
+
+[node name="Coding4 data" type="Node2D" unique_id=1460592853]
+script = ExtResource("1_whwhx")
+
+[node name="Icon" type="Sprite2D" parent="." unique_id=1322662768]
+position = Vector2(102, 133)
+texture = ExtResource("2_cfiwm")

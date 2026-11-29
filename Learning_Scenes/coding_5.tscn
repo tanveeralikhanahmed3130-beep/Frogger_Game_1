@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://d21aegeduu3rh"]
+
+[ext_resource type="Script" uid="uid://dq0l46jawto33" path="res://Learning_Scripts/coding_5.gd" id="1_tmie8"]
+
+[node name="Coding_5" type="Node2D" unique_id=1997164110]
+script = ExtResource("1_tmie8")

@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://ccytbu0f3ykxi"]
+
+[ext_resource type="Script" path="res://FROGGER/frogger.gd" id="1_bc6ql"]
+
+[node name="Node2D" type="Node2D" unique_id=2122153229]
+script = ExtResource("1_bc6ql")

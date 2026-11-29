@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://uwrlkuf6txen"]
+
+[ext_resource type="Script" uid="uid://b0273vfdk3awv" path="res://frogger.gd" id="1_4pma0"]
+[ext_resource type="Texture2D" uid="uid://doghmovcgeltw" path="res://graphics/map.png" id="2_bwvp5"]
+[ext_resource type="PackedScene" uid="uid://cqt4obaphjm2g" path="res:// player.tscn" id="3_bwvp5"]
+
+[node name="Frogger" type="Node2D" unique_id=888405359]
+script = ExtResource("1_4pma0")
+
+[node name="Map" type="Sprite2D" parent="." unique_id=1635015534]
+texture_filter = 1
+position = Vector2(574.5, 398.5)
+scale = Vector2(2.9609373, 1.2671875)
+texture = ExtResource("2_bwvp5")
+
+[node name="Node2D" parent="." unique_id=1665244381 instance=ExtResource("3_bwvp5")]
+position = Vector2(383, 374)

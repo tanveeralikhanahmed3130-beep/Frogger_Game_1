@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://cyl10n4avlu5m"]
+
+[ext_resource type="Script" uid="uid://dlom3hohmdg2d" path="res://Learning_Scripts/coding_2_boolean.gd" id="1_ap80b"]
+
+[node name="Coding-2 Boolean" type="Node2D" unique_id=875611921]
+script = ExtResource("1_ap80b")
