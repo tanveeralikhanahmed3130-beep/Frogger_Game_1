@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://cqt4obaphjm2g"]
 
-[ext_resource type="Script" uid="uid://bqdew5j8y5q3f" path="res://_player.gd" id="1_kirqg"]
+[ext_resource type="Script" uid="uid://bqdew5j8y5q3f" path="res://Scripts/_player.gd" id="1_kirqg"]
 [ext_resource type="Texture2D" uid="uid://c4q6c7mxqh78h" path="res://graphics/player/player_tileset.png" id="2_kirqg"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ql73s"]

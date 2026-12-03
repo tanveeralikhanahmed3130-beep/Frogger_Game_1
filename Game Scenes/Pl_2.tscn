@@ -1,0 +1,117 @@
+[gd_scene format=3 uid="uid://dump61mf8qame"]
+
+[ext_resource type="Texture2D" uid="uid://cm4vvslyd3122" path="res://0x72_DungeonTilesetII_v1.7.png" id="1_24qb6"]
+
+[sub_resource type="GDScript" id="GDScript_eg7qc"]
+script/source = "extends CharacterBody2D
+
+var direction: Vector2 = Vector2(1,0)
+var speed : int = 100
+
+
+func _physics_process(_delta: float) -> void:
+
+	direction = Input.get_vector(\"p2_left\",\"p2_right\",\"p2_up\",\"p2_down\")
+	velocity = direction * speed
+	$AnimatedSprite2D.play(\"default\")
+	
+	animation()
+	move_and_slide()
+
+
+func animation():
+	if direction:
+		$AnimatedSprite2D.flip_h = direction.x < 0
+		if direction.x != 0 :
+			$AnimatedSprite2D.animation = \"default\"
+ 
+	else:
+		$AnimatedSprite2D.frame = 0
+  
+"
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_24qb6"]
+atlas = ExtResource("1_24qb6")
+region = Rect2(128, 160, 16, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_eg7qc"]
+atlas = ExtResource("1_24qb6")
+region = Rect2(144, 160, 16, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4tl73"]
+atlas = ExtResource("1_24qb6")
+region = Rect2(160, 160, 16, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xcgw3"]
+atlas = ExtResource("1_24qb6")
+region = Rect2(176, 160, 16, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0dpqt"]
+atlas = ExtResource("1_24qb6")
+region = Rect2(192, 160, 16, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_x8nkl"]
+atlas = ExtResource("1_24qb6")
+region = Rect2(208, 160, 16, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_rqt26"]
+atlas = ExtResource("1_24qb6")
+region = Rect2(224, 160, 16, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_lmecg"]
+atlas = ExtResource("1_24qb6")
+region = Rect2(240, 160, 16, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vd7pa"]
+atlas = ExtResource("1_24qb6")
+region = Rect2(256, 160, 16, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_v0s4m"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_24qb6")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_eg7qc")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_4tl73")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_xcgw3")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0dpqt")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_x8nkl")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_rqt26")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_lmecg")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_vd7pa")
+}],
+"loop": 2,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ql73s"]
+size = Vector2(10, 6.5)
+
+[node name="Pl_2" type="CharacterBody2D" unique_id=1192295756]
+script = SubResource("GDScript_eg7qc")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=2017385687]
+position = Vector2(1, -4)
+sprite_frames = SubResource("SpriteFrames_v0s4m")
+frame_progress = 0.7189093
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=25096771]
+position = Vector2(2, 4)
+shape = SubResource("RectangleShape2D_ql73s")
