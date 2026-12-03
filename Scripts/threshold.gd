@@ -13,6 +13,6 @@ func _update_verses():
 	$VerseA.visible = is_verse_a
 	$VerseA.collision_enabled = is_verse_a
 	
-	$VerseB.visible = is_verse_a
-	$VerseB.collision_enabled = is_verse_a
+	$VerseB.visible = !is_verse_a
+	$VerseB.collision_enabled = !is_verse_a
 	
