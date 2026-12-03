@@ -102,7 +102,7 @@ animations = [{
 }]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ql73s"]
-size = Vector2(10, 6.5)
+size = Vector2(10, 11)
 
 [node name="Pl_2" type="CharacterBody2D" unique_id=1192295756]
 script = SubResource("GDScript_eg7qc")
@@ -110,8 +110,8 @@ script = SubResource("GDScript_eg7qc")
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=2017385687]
 position = Vector2(1, -4)
 sprite_frames = SubResource("SpriteFrames_v0s4m")
-frame_progress = 0.7189093
+frame_progress = 0.9407789
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=25096771]
-position = Vector2(2, 4)
+position = Vector2(2, 5.5)
 shape = SubResource("RectangleShape2D_ql73s")

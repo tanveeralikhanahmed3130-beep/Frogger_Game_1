@@ -150,7 +150,7 @@ animations = [{
 }]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ql73s"]
-size = Vector2(10, 8)
+size = Vector2(10, 6.06716)
 
 [node name="Player1" type="CharacterBody2D" unique_id=1911303519]
 position = Vector2(248, 146)
@@ -164,5 +164,6 @@ autoplay = "Death"
 frame_progress = 0.58530587
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=246646991]
-position = Vector2(3, -3)
+position = Vector2(3, -4.287155)
+scale = Vector2(1, -2.2128456)
 shape = SubResource("RectangleShape2D_ql73s")
