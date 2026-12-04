@@ -1,0 +1,70 @@
+[gd_scene format=3 uid="uid://duxvgyufgwjot"]
+
+[ext_resource type="Script" uid="uid://bnr5plq1x7nfd" path="res://Scripts/goblin.gd" id="1_6tdlm"]
+[ext_resource type="Texture2D" uid="uid://y0dkmw0yrq14" path="res://Assests/Characters/Orc/Orc with shadows/Orc_Idle.png" id="1_14j6q"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6tdlm"]
+atlas = ExtResource("1_14j6q")
+region = Rect2(0, 0, 100, 100)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_12p0y"]
+atlas = ExtResource("1_14j6q")
+region = Rect2(100, 0, 100, 100)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hh7fq"]
+atlas = ExtResource("1_14j6q")
+region = Rect2(200, 0, 100, 100)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_getf4"]
+atlas = ExtResource("1_14j6q")
+region = Rect2(300, 0, 100, 100)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5ooru"]
+atlas = ExtResource("1_14j6q")
+region = Rect2(400, 0, 100, 100)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3dxac"]
+atlas = ExtResource("1_14j6q")
+region = Rect2(500, 0, 100, 100)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_ql73s"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6tdlm")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_12p0y")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_hh7fq")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_getf4")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_5ooru")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_3dxac")
+}],
+"loop": 2,
+"name": &"idle",
+"speed": 4.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ql73s"]
+size = Vector2(17.550531, 10.264744)
+
+[node name="Node2D" type="CharacterBody2D" unique_id=1892307590]
+script = ExtResource("1_6tdlm")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=529390499]
+sprite_frames = SubResource("SpriteFrames_ql73s")
+animation = &"idle"
+frame_progress = 0.2088438
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=833773944]
+position = Vector2(4.228937, -0.12862091)
+rotation = -0.0049464405
+shape = SubResource("RectangleShape2D_ql73s")
