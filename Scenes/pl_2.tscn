@@ -3,31 +3,35 @@
 [ext_resource type="Texture2D" uid="uid://cm4vvslyd3122" path="res://Assests/DungeonTileset.png" id="1_24qb6"]
 
 [sub_resource type="GDScript" id="GDScript_eg7qc"]
-script/source = "#ok PLayer_2 hmm!!
-extends CharacterBody2D
+script/source = "extends CharacterBody2D
 
-var direction: Vector2 = Vector2(1,0)
-var speed : int = 100
+var speed = 80.0
+var target_p1: Node2D
 
-func _physics_process(_delta: float) -> void:
+func _ready():
+	target_p1 = get_tree().get_first_node_in_group(\"Player1\")
 
-	direction = Input.get_vector(\"p2_left\",\"p2_right\",\"p2_up\",\"p2_down\")
-	velocity = direction * speed
-	$AnimatedSprite2D.play(\"default\")
+func _physics_process(delta):
+	var direction = Input.get_vector(\"p2_left\", \"p2_right\", \"p2_up\", \"p2_down\")
 	
-	animation()
-	move_and_slide()
-
-
-func animation():
-	if direction:
-		$AnimatedSprite2D.flip_h = direction.x < 0
-		if direction.x != 0 :
-			$AnimatedSprite2D.animation = \"default\"
- 
+	if direction != Vector2.ZERO:
+		velocity = direction * speed
+		if direction.x > 0:
+			$AnimatedSprite2D.flip_h = false
+		elif direction.x < 0:
+			$AnimatedSprite2D.flip_h = true
 	else:
-		$AnimatedSprite2D.frame = 0
-  
+		velocity = Vector2.ZERO
+		
+	move_and_slide()
+	
+	# Revive Logic
+	if target_p1 and target_p1.has_method(\"revive\"):
+		var distance = global_position.distance_to(target_p1.global_position)
+		
+		if target_p1.is_down and distance < 60:
+			if Input.is_action_just_pressed(\"ui_accept\"): 
+				target_p1.revive()
 "
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_24qb6"]

@@ -54,7 +54,7 @@ animations = [{
 }]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ql73s"]
-size = Vector2(17.550531, 10.264744)
+size = Vector2(9.7802, 10.264744)
 
 [node name="Node2D" type="CharacterBody2D" unique_id=1892307590]
 script = ExtResource("1_6tdlm")
@@ -65,6 +65,7 @@ animation = &"idle"
 frame_progress = 0.2088438
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=833773944]
-position = Vector2(4.228937, -0.12862091)
+position = Vector2(2.1148083, 0.0043785833)
 rotation = -0.0049464405
 shape = SubResource("RectangleShape2D_ql73s")
+disabled = true

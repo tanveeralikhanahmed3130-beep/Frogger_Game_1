@@ -302,18 +302,17 @@ animations = [{
 }]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ql73s"]
-size = Vector2(10, 6.06716)
+size = Vector2(10, 4.8412075)
 
 [node name="Player1" type="CharacterBody2D" unique_id=1911303519]
-position = Vector2(248, 146)
 script = ExtResource("1_giugv")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1922444708]
-position = Vector2(2, 30)
+position = Vector2(0, 2)
 sprite_frames = SubResource("SpriteFrames_ql73s")
-animation = &"transformed_idle"
+animation = &"idle"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=246646991]
-position = Vector2(2, 28)
+position = Vector2(0, 1.6435778)
 scale = Vector2(1, -2.2128456)
 shape = SubResource("RectangleShape2D_ql73s")
