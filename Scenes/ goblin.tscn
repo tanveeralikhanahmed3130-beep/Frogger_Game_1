@@ -2,70 +2,134 @@
 
 [ext_resource type="Script" uid="uid://bnr5plq1x7nfd" path="res://Scripts/goblin.gd" id="1_6tdlm"]
 [ext_resource type="Texture2D" uid="uid://y0dkmw0yrq14" path="res://Assests/Characters/Orc/Orc with shadows/Orc_Idle.png" id="1_14j6q"]
+[ext_resource type="Texture2D" uid="uid://bnyubk76swqqc" path="res://Assests/Characters/Orc/Orc with shadows/Orc_Walk.png" id="3_ad63t"]
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_6tdlm"]
+[sub_resource type="AtlasTexture" id="AtlasTexture_bp4qv"]
 atlas = ExtResource("1_14j6q")
 region = Rect2(0, 0, 100, 100)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_12p0y"]
+[sub_resource type="AtlasTexture" id="AtlasTexture_ad63t"]
 atlas = ExtResource("1_14j6q")
 region = Rect2(100, 0, 100, 100)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_hh7fq"]
+[sub_resource type="AtlasTexture" id="AtlasTexture_7yefr"]
 atlas = ExtResource("1_14j6q")
 region = Rect2(200, 0, 100, 100)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_getf4"]
+[sub_resource type="AtlasTexture" id="AtlasTexture_v826w"]
 atlas = ExtResource("1_14j6q")
 region = Rect2(300, 0, 100, 100)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_5ooru"]
+[sub_resource type="AtlasTexture" id="AtlasTexture_k2ma6"]
 atlas = ExtResource("1_14j6q")
 region = Rect2(400, 0, 100, 100)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_3dxac"]
+[sub_resource type="AtlasTexture" id="AtlasTexture_uxh8a"]
 atlas = ExtResource("1_14j6q")
 region = Rect2(500, 0, 100, 100)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_bxdwc"]
+atlas = ExtResource("3_ad63t")
+region = Rect2(0, 0, 100, 100)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vll0c"]
+atlas = ExtResource("3_ad63t")
+region = Rect2(100, 0, 100, 100)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vo44s"]
+atlas = ExtResource("3_ad63t")
+region = Rect2(200, 0, 100, 100)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_x0uk5"]
+atlas = ExtResource("3_ad63t")
+region = Rect2(300, 0, 100, 100)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hor1l"]
+atlas = ExtResource("3_ad63t")
+region = Rect2(400, 0, 100, 100)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ir4kn"]
+atlas = ExtResource("3_ad63t")
+region = Rect2(500, 0, 100, 100)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7ethm"]
+atlas = ExtResource("3_ad63t")
+region = Rect2(600, 0, 100, 100)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_pi1jg"]
+atlas = ExtResource("3_ad63t")
+region = Rect2(700, 0, 100, 100)
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_ql73s"]
 animations = [{
 "frames": [{
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_6tdlm")
+"texture": SubResource("AtlasTexture_bp4qv")
 }, {
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_12p0y")
+"texture": SubResource("AtlasTexture_ad63t")
 }, {
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_hh7fq")
+"texture": SubResource("AtlasTexture_7yefr")
 }, {
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_getf4")
+"texture": SubResource("AtlasTexture_v826w")
 }, {
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_5ooru")
+"texture": SubResource("AtlasTexture_k2ma6")
 }, {
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_3dxac")
+"texture": SubResource("AtlasTexture_uxh8a")
 }],
 "loop": 2,
-"name": &"idle",
-"speed": 4.0
+"name": &" idle",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_bxdwc")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_vll0c")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_vo44s")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_x0uk5")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_hor1l")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ir4kn")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7ethm")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_pi1jg")
+}],
+"loop": 2,
+"name": &"walk",
+"speed": 5.0
 }]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ql73s"]
 size = Vector2(9.7802, 10.264744)
 
-[node name="Node2D" type="CharacterBody2D" unique_id=1892307590]
+[node name="Goblin" type="CharacterBody2D" unique_id=1892307590]
 script = ExtResource("1_6tdlm")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=529390499]
 sprite_frames = SubResource("SpriteFrames_ql73s")
-animation = &"idle"
-frame_progress = 0.2088438
+animation = &"walk"
+frame_progress = 0.34032717
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=833773944]
 position = Vector2(2.1148083, 0.0043785833)
 rotation = -0.0049464405
 shape = SubResource("RectangleShape2D_ql73s")
 disabled = true
+
+[node name="NavigationAgent2D" type="NavigationAgent2D" parent="." unique_id=1416307508]
