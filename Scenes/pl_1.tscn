@@ -309,6 +309,7 @@ script = ExtResource("1_giugv")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1922444708]
 position = Vector2(0, 2)
+scale = Vector2(1.2, 1.2)
 sprite_frames = SubResource("SpriteFrames_ql73s")
 animation = &"idle"
 

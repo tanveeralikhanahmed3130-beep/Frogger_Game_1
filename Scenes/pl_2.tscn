@@ -5,33 +5,74 @@
 [sub_resource type="GDScript" id="GDScript_eg7qc"]
 script/source = "extends CharacterBody2D
 
-var speed = 80.0
-var target_p1: Node2D
+# --- SETTINGS ---
+var speed = 120.0
+var jump_velocity = -350.0
+var gravity = 980.0
+var health = 100.0
 
-func _ready():
-	target_p1 = get_tree().get_first_node_in_group(\"Player1\")
+var fall_speed = 0.0 
 
 func _physics_process(delta):
-	var direction = Input.get_vector(\"p2_left\", \"p2_right\", \"p2_up\", \"p2_down\")
-	
-	if direction != Vector2.ZERO:
-		velocity = direction * speed
-		if direction.x > 0:
+	# 1. Track falling speed BEFORE we move
+	if velocity.y > 0:
+		fall_speed = velocity.y
+	else:
+		fall_speed = 0.0
+
+	# 2. Add gravity (This is where your error was happening)
+	if not is_on_floor():
+		velocity.y += gravity * delta
+
+	# 3. Handle Jump
+	if Input.is_action_just_pressed(\"p2_jump\") and is_on_floor():
+		velocity.y = jump_velocity
+
+	# 4. Left/Right Movement
+	var direction = Input.get_axis(\"p2_left\", \"p2_right\")
+	if direction != 0:
+		velocity.x = direction * speed
+		if direction > 0:
 			$AnimatedSprite2D.flip_h = false
-		elif direction.x < 0:
+		elif direction < 0:
 			$AnimatedSprite2D.flip_h = true
 	else:
-		velocity = Vector2.ZERO
-		
+		velocity.x = move_toward(velocity.x, 0, speed)
+
+	# 5. Move the Player
 	move_and_slide()
+
+	# 6. FALL DAMAGE LOGIC
+	if is_on_floor() and fall_speed > 400.0: 
+		var damage = (fall_speed - 400.0) * 0.1 
+		take_damage(damage)
+		fall_speed = 0.0 
+
+# --- DAMAGE & DEATH ---
+func take_damage(amount):
+	health -= amount
+	print(\"Player 2 Health: \", health)
 	
-	# Revive Logic
-	if target_p1 and target_p1.has_method(\"revive\"):
-		var distance = global_position.distance_to(target_p1.global_position)
+	if health <= 0:
+		die_and_respawn()
+
+func die_and_respawn():
+	print(\"Player 2 died! Respawning...\")
+	visible = false
+	set_physics_process(false)
+	
+	await get_tree().create_timer(1.0).timeout
+	
+	# Make sure you have a Marker2D named \"P2_Spawn\" in your Main Scene!
+	var spawn_point = get_parent().get_node_or_null(\"P2_Spawn\") 
+	if spawn_point:
+		global_position = spawn_point.global_position
+	else:
+		global_position = Vector2(100, 100) 
 		
-		if target_p1.is_down and distance < 60:
-			if Input.is_action_just_pressed(\"ui_accept\"): 
-				target_p1.revive()
+	health = 100.0
+	visible = true
+	set_physics_process(true)
 "
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_24qb6"]
@@ -106,16 +147,17 @@ animations = [{
 }]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ql73s"]
-size = Vector2(10, 11)
+size = Vector2(12, 18)
 
 [node name="Pl_2" type="CharacterBody2D" unique_id=1192295756]
 script = SubResource("GDScript_eg7qc")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=2017385687]
 position = Vector2(1, -4)
+scale = Vector2(1.5, 1.5)
 sprite_frames = SubResource("SpriteFrames_v0s4m")
 frame_progress = 0.9407789
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=25096771]
-position = Vector2(2, 5.5)
+position = Vector2(2, 9)
 shape = SubResource("RectangleShape2D_ql73s")

@@ -122,9 +122,10 @@ size = Vector2(9.7802, 10.264744)
 script = ExtResource("1_6tdlm")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=529390499]
+scale = Vector2(1.5, 1.5)
 sprite_frames = SubResource("SpriteFrames_ql73s")
 animation = &"walk"
-frame_progress = 0.34032717
+frame_progress = 0.35641217
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=833773944]
 position = Vector2(2.1148083, 0.0043785833)

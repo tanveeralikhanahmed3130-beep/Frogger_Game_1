@@ -18,6 +18,10 @@ var transformed_scale = Vector2(0.6, 0.6)
 var health_bar: ProgressBar
 
 func _ready():
+	# Sync health with the Global manager
+	health = Global.p1_health
+	is_down = Global.p1_is_down
+	
 	health_bar = get_tree().get_first_node_in_group("Player1Health")
 	if health_bar:
 		health_bar.value = health
@@ -28,7 +32,7 @@ func _physics_process(delta):
 		move_and_slide()
 		return 
 
-	# Transformation
+	# 1. TRANSFORMATION
 	if Input.is_action_just_pressed("transform"):
 		is_transformed = !is_transformed
 		if is_transformed:
@@ -36,7 +40,7 @@ func _physics_process(delta):
 		else:
 			$AnimatedSprite2D.scale = normal_scale
 
-	# Health Drain
+	# 2. HEALTH DRAIN (While Transformed)
 	if is_transformed:
 		health -= 5.0 * delta 
 		if health_bar:
@@ -45,7 +49,7 @@ func _physics_process(delta):
 		if health <= 0:
 			go_down()
 
-	# Dash Logic
+	# 3. DASH
 	if Input.is_action_just_pressed("dash") and is_transformed and not is_dashing:
 		is_dashing = true
 		dash_timer = 0.2 
@@ -57,7 +61,7 @@ func _physics_process(delta):
 			is_dashing = false
 			velocity = velocity.normalized() * normal_speed
 
-	# Movement
+	# 4. MOVEMENT & ANIMATIONS
 	var direction = Input.get_vector("left", "right", "up", "down")
 	var current_speed = transformed_speed if is_transformed else normal_speed
 	
@@ -82,11 +86,16 @@ func _physics_process(delta):
 			
 	move_and_slide()
 
+# --- DAMAGE & DEATH ---
 func take_damage(amount):
 	if is_down: return 
-	health -= amount
+	
+	Global.p1_take_damage(amount)
+	health = Global.p1_health
+	
 	if health_bar:
 		health_bar.value = health
+		
 	if health <= 0:
 		go_down()
 
@@ -97,11 +106,15 @@ func go_down():
 	$AnimatedSprite2D.modulate = Color(0.5, 0.5, 0.5, 0.5) 
 	print("Player 1 is DOWN!")
 
+# --- REVIVE (Called by the Altar) ---
 func revive():
 	if is_down:
 		is_down = false
-		health = 50.0 
+		Global.p1_revive() # Resets Global health to 100
+		health = 100.0
+		
 		if health_bar:
 			health_bar.value = health
+			
 		$AnimatedSprite2D.modulate = Color(1, 1, 1, 1) 
 		print("Player 1 REVIVED!")
