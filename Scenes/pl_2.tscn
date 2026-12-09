@@ -7,28 +7,36 @@ script/source = "extends CharacterBody2D
 
 # --- SETTINGS ---
 var speed = 120.0
-var jump_velocity = -350.0
+var jump_velocity = -450.0
 var gravity = 980.0
 var health = 100.0
+var fall_speed = 0.0
 
-var fall_speed = 0.0 
+# --- VOID DEATH SETTINGS ---
+# If your map is high up, you might need to increase this number (e.g., 2000)
+var death_y_threshold = 950.0 
 
 func _physics_process(delta):
-	# 1. Track falling speed BEFORE we move
+	# 1. Check if Player 2 fell into the void
+	if global_position.y > death_y_threshold:
+		die_and_respawn()
+		return # Stop running the rest of the code
+
+	# 2. Track falling speed
 	if velocity.y > 0:
 		fall_speed = velocity.y
 	else:
 		fall_speed = 0.0
 
-	# 2. Add gravity (This is where your error was happening)
+	# 3. Add gravity
 	if not is_on_floor():
 		velocity.y += gravity * delta
 
-	# 3. Handle Jump
+	# 4. Handle Jump
 	if Input.is_action_just_pressed(\"p2_jump\") and is_on_floor():
 		velocity.y = jump_velocity
 
-	# 4. Left/Right Movement
+	# 5. Left/Right Movement
 	var direction = Input.get_axis(\"p2_left\", \"p2_right\")
 	if direction != 0:
 		velocity.x = direction * speed
@@ -39,36 +47,41 @@ func _physics_process(delta):
 	else:
 		velocity.x = move_toward(velocity.x, 0, speed)
 
-	# 5. Move the Player
+	# 6. Move the Player
 	move_and_slide()
 
-	# 6. FALL DAMAGE LOGIC
+	# 7. Fall Damage Logic (from earlier)
 	if is_on_floor() and fall_speed > 400.0: 
 		var damage = (fall_speed - 400.0) * 0.1 
 		take_damage(damage)
 		fall_speed = 0.0 
 
-# --- DAMAGE & DEATH ---
 func take_damage(amount):
 	health -= amount
 	print(\"Player 2 Health: \", health)
-	
 	if health <= 0:
 		die_and_respawn()
 
 func die_and_respawn():
+	# Prevent multiple triggers if they already fell
+	if not visible: return
+	
 	print(\"Player 2 died! Respawning...\")
 	visible = false
-	set_physics_process(false)
+	set_physics_process(false) # Freeze them in place
+	velocity = Vector2.ZERO
 	
+	# Wait 1 second
 	await get_tree().create_timer(1.0).timeout
 	
-	# Make sure you have a Marker2D named \"P2_Spawn\" in your Main Scene!
-	var spawn_point = get_parent().get_node_or_null(\"P2_Spawn\") 
+	# Look for the Spawn node inside VerseB
+	var spawn_point = get_parent().get_node_or_null(\"VerseB/Spawn\") 
+	
 	if spawn_point:
 		global_position = spawn_point.global_position
 	else:
-		global_position = Vector2(100, 100) 
+		print(\"🚨 ERROR: No Spawn point found in VerseB!\")
+		global_position = Vector2(100, 100) # Failsafe
 		
 	health = 100.0
 	visible = true
