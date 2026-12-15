@@ -116,19 +116,20 @@ animations = [{
 }]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ql73s"]
-size = Vector2(14.999817, 17.009686)
+size = Vector2(9.004837, 9.024622)
 
 [node name="Goblin" type="CharacterBody2D" unique_id=1892307590]
+collision_layer = 3
 script = ExtResource("1_6tdlm")
+despawn_distance = 120.0
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=529390499]
-scale = Vector2(1.5, 1.5)
 sprite_frames = SubResource("SpriteFrames_ql73s")
 animation = &"walk"
 frame_progress = 0.35641217
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=833773944]
-position = Vector2(1.5024613, 0.4975145)
+position = Vector2(0.4949802, -0.5148147)
 rotation = -0.0049464405
 shape = SubResource("RectangleShape2D_ql73s")
 

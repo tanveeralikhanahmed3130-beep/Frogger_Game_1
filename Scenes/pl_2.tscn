@@ -5,83 +5,142 @@
 [sub_resource type="GDScript" id="GDScript_eg7qc"]
 script/source = "extends CharacterBody2D
 
-# --- SETTINGS ---
-var speed = 120.0
-var jump_velocity = -450.0
-var gravity = 980.0
-var health = 100.0
+var speed: float = 130.0
+var jump_velocity: float = -480.0
+var gravity: float = 980.0
+var health: float = 300.0
+var fall_speed: float = 0.0
+var is_respawning: bool = false
+var is_in_arena: bool = false
+var is_shielded: bool = false
+var target_p1: Node2D = null
 
-var fall_speed = 0.0 
-var is_respawning = false 
+var heal_cooldown: float = 0.0
+var attack_cooldown: float = 0.0
+var aim_dir: Vector2 = Vector2.RIGHT
+
+@export var p2_spawn_marker: Marker2D
+@export var p2_arena_spawn_marker: Marker2D
+@onready var sprite = get_node_or_null(\"AnimatedSprite2D\")
+
+func _ready():
+	add_to_group(\"Player2\")
+	target_p1 = get_tree().get_first_node_in_group(\"Player1\")
+	if p2_spawn_marker:
+		global_position = p2_spawn_marker.global_position
 
 func _physics_process(delta):
-	if is_respawning: return
+	if is_respawning:
+		return
 
-	# 1. Track falling speed
-	if velocity.y > 0:
-		fall_speed = velocity.y
+	if not is_in_arena:
+		if velocity.y > 0:
+			fall_speed = velocity.y
+		else:
+			fall_speed = 0.0
+
+		if not is_on_floor():
+			velocity.y += gravity * delta
+
+		if Input.is_action_just_pressed(\"p2_jump\") and is_on_floor():
+			velocity.y = jump_velocity
+
+		var dir = Input.get_axis(\"p2_left\", \"p2_right\")
+		if dir != 0:
+			velocity.x = dir * speed
+			aim_dir = Vector2(sign(dir), 0)
+			if sprite:
+				sprite.flip_h = dir < 0
+		else:
+			velocity.x = move_toward(velocity.x, 0, speed)
+
+		if is_on_floor() and fall_speed > 400.0:
+			take_damage((fall_speed - 400.0) * 0.1)
+			fall_speed = 0.0
+
+		move_and_slide()
+
+		if global_position.y > 1000:
+			die_and_respawn()
 	else:
-		fall_speed = 0.0
+		var direction = Input.get_vector(\"p2_left\", \"p2_right\", \"p2_up\", \"p2_down\")
+		velocity = direction * speed
+		if direction != Vector2.ZERO:
+			aim_dir = direction.normalized()
+			if sprite:
+				if direction.x > 0:
+					sprite.flip_h = false
+				elif direction.x < 0:
+					sprite.flip_h = true
 
-	# 2. Add gravity
-	if not is_on_floor():
-		velocity.y += gravity * delta
+		move_and_slide()
 
-	# 3. Handle Jump
-	if Input.is_action_just_pressed(\"p2_jump\") and is_on_floor():
-		velocity.y = jump_velocity
+		if target_p1 and target_p1.has_method(\"revive\"):
+			if target_p1.get(\"is_down\") == true and global_position.distance_to(target_p1.global_position) < 60:
+				if Input.is_action_just_pressed(\"p2_interact\"):
+					target_p1.revive()
 
-	# 4. Left/Right Movement
-	var direction = Input.get_axis(\"p2_left\", \"p2_right\")
-	if direction != 0:
-		velocity.x = direction * speed
-		if direction > 0:
-			$AnimatedSprite2D.flip_h = false
-		elif direction < 0:
-			$AnimatedSprite2D.flip_h = true
-	else:
-		velocity.x = move_toward(velocity.x, 0, speed)
+	heal_cooldown -= delta
+	if Input.is_action_just_pressed(\"p2_heal\") and heal_cooldown <= 0:
+		if target_p1 and target_p1.has_method(\"heal\") and target_p1.get(\"is_down\") != true:
+			target_p1.heal(50)
+			heal_cooldown = 3.0
 
-	# 5. Move
-	move_and_slide()
+	attack_cooldown -= delta
+	if Input.is_action_just_pressed(\"p2_attack\") and attack_cooldown <= 0 and is_in_arena:
+		shoot_magic()
+		attack_cooldown = 0.35
 
-	# 6. FALL DAMAGE
-	if is_on_floor() and fall_speed > 400.0: 
-		var damage = (fall_speed - 400.0) * 0.1 
-		take_damage(damage)
-		fall_speed = 0.0 
-		
-	# 7. THE VOID
-	if global_position.y > 1000: 
-		print(\"Player 2 fell into the void!\")
-		die_and_respawn()
+func shoot_magic():
+	var bolt = Area2D.new()
+	bolt.set_script(load(\"res://magic_bolt.gd\"))
+	bolt.global_position = global_position + aim_dir * 30.0
+	bolt.set(\"direction\", aim_dir)
+	bolt.set(\"speed\", 430.0)
+	bolt.set(\"damage\", 14.0)
+	bolt.set(\"hostile\", false)
 
-# --- DAMAGE & DEATH ---
+	var shape = CollisionShape2D.new()
+	var circle = CircleShape2D.new()
+	circle.radius = 10
+	shape.shape = circle
+	bolt.add_child(shape)
+
+	var rect = ColorRect.new()
+	rect.size = Vector2(12, 12)
+	rect.position = Vector2(-6, -6)
+	rect.color = Color(0.2, 0.9, 1.0)
+	bolt.add_child(rect)
+
+	get_parent().add_child.call_deferred(bolt)
+
+func heal(amount):
+	if is_respawning:
+		return
+	health = min(health + amount, 300.0)
+
 func take_damage(amount):
+	if is_shielded:
+		return
 	health -= amount
-	print(\"Player 2 Health: \", health)
 	if health <= 0:
 		die_and_respawn()
 
 func die_and_respawn():
-	if is_respawning: return
+	if is_respawning:
+		return
 	is_respawning = true
-	
-	print(\"Player 2 died! Respawning at Marker...\")
 	visible = false
 	set_physics_process(false)
-	
-	# Wait 1 second
-	await get_tree().create_timer(1.0).timeout
-	
-	# AUTOMATIC MARKER FINDER
-	 
-	var spawn_marker = get_tree().current_scene.find_child(\"Spawn\", true, false)
-	
-	if spawn_marker:
-		global_position = spawn_marker.global_position
 
-	health = 100.0
+	await get_tree().create_timer(1.0).timeout
+
+	if is_in_arena and p2_arena_spawn_marker:
+		global_position = p2_arena_spawn_marker.global_position
+	elif p2_spawn_marker:
+		global_position = p2_spawn_marker.global_position
+
+	health = 300.0
 	velocity = Vector2.ZERO
 	visible = true
 	set_physics_process(true)
