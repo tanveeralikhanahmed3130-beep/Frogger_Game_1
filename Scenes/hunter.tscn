@@ -1,0 +1,80 @@
+[gd_scene format=3 uid="uid://d3v455x443nio"]
+
+[ext_resource type="Script" uid="uid://buh766n0nrsmo" path="res://Scripts/CharactersScript/hunter_seek.gd" id="1_deo7t"]
+[ext_resource type="Texture2D" uid="uid://b6m31q2ye8x4n" path="res://Assests/D_sheet.png" id="1_kns4j"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_kns4j"]
+atlas = ExtResource("1_kns4j")
+region = Rect2(0, 0, 24, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_deo7t"]
+atlas = ExtResource("1_kns4j")
+region = Rect2(24, 0, 24, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4dcvi"]
+atlas = ExtResource("1_kns4j")
+region = Rect2(72, 0, 24, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7igf5"]
+atlas = ExtResource("1_kns4j")
+region = Rect2(96, 0, 24, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ky0cj"]
+atlas = ExtResource("1_kns4j")
+region = Rect2(120, 0, 24, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_effw6"]
+atlas = ExtResource("1_kns4j")
+region = Rect2(144, 0, 24, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_bq0m3"]
+atlas = ExtResource("1_kns4j")
+region = Rect2(168, 0, 24, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_yltda"]
+atlas = ExtResource("1_kns4j")
+region = Rect2(216, 0, 24, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_ukqli"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_kns4j")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_deo7t")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_4dcvi")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7igf5")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ky0cj")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_effw6")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_bq0m3")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_yltda")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ql73s"]
+
+[node name="Hunter" type="CharacterBody2D" unique_id=416981314]
+script = ExtResource("1_deo7t")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=522815964]
+sprite_frames = SubResource("SpriteFrames_ukqli")
+frame_progress = 0.21517831
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1799002670]
+shape = SubResource("RectangleShape2D_ql73s")

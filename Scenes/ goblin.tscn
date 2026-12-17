@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://duxvgyufgwjot"]
 
-[ext_resource type="Script" uid="uid://bnr5plq1x7nfd" path="res://Scripts/goblin.gd" id="1_6tdlm"]
+[ext_resource type="Script" uid="uid://bnr5plq1x7nfd" path="res://Scripts/CharactersScript/goblin.gd" id="1_6tdlm"]
 [ext_resource type="Texture2D" uid="uid://y0dkmw0yrq14" path="res://Assests/Characters/Orc/Orc with shadows/Orc_Idle.png" id="1_14j6q"]
 [ext_resource type="Texture2D" uid="uid://bnyubk76swqqc" path="res://Assests/Characters/Orc/Orc with shadows/Orc_Walk.png" id="3_ad63t"]
 

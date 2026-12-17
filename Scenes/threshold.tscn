@@ -1,6 +1,6 @@
 [gd_scene format=4 uid="uid://c6vhx4dj57ekm"]
 
-[ext_resource type="Script" uid="uid://cbluwhol6yrdi" path="res://Scripts/threshold.gd" id="1_txj01"]
+[ext_resource type="Script" uid="uid://cbluwhol6yrdi" path="res://Scripts/GameScripts/threshold.gd" id="1_txj01"]
 [ext_resource type="Texture2D" uid="uid://cm4vvslyd3122" path="res://Assests/DungeonTileset.png" id="2_73b6a"]
 [ext_resource type="Texture2D" uid="uid://d1wjmgqrlhe38" path="res://Assests/BG_VERSE_B.png" id="2_vbnhc"]
 [ext_resource type="PackedScene" uid="uid://cawurlgilwvdt" path="res://Scenes/pl_1.tscn" id="3_8sdye"]
@@ -14,7 +14,7 @@
 [ext_resource type="Texture2D" uid="uid://cigu4eisdiomu" path="res://Assests/Mossy Assets/Mossy Tileset/medieval-castle-gates-open-animation-vector-asset_107791-18927.2-Photoroom.png" id="8_qefmq"]
 [ext_resource type="Texture2D" uid="uid://clomuc361tiif" path="res://Assests/Mossy Assets/Mossy Tileset/Mossy - FloatingPlatforms.2.png" id="9_em63a"]
 [ext_resource type="Script" uid="uid://dcmuh2rofre8h" path="res://Scenes/exit_door.gd" id="11_73b6a"]
-[ext_resource type="Script" uid="uid://ddlq8lseemnia" path="res://goblin_spawner.gd" id="14_d58qu"]
+[ext_resource type="Script" uid="uid://ddlq8lseemnia" path="res://Scripts/goblin_spawner.gd" id="14_d58qu"]
 [ext_resource type="Script" uid="uid://c4k08a0pf3tb0" path="res://Scenes/boss_trigger.gd" id="16_xbgwn"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_j88er"]

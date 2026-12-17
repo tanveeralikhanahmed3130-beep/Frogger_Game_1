@@ -1,8 +1,8 @@
 [gd_scene format=3 uid="uid://ct1dy83wqdbn"]
 
-[ext_resource type="Script" uid="uid://c4x0uck8f3rf6" path="res://betrayal.gd" id="1_2l81m"]
-[ext_resource type="PackedScene" uid="uid://cawurlgilwvdt" path="res://Scenes/pl_1.tscn" id="2_eue8m"]
-[ext_resource type="PackedScene" uid="uid://dump61mf8qame" path="res://Scenes/pl_2.tscn" id="3_cg2ss"]
+[ext_resource type="Script" uid="uid://c4x0uck8f3rf6" path="res://Scripts/GameScripts/betrayal.gd" id="1_guaeg"]
+[ext_resource type="PackedScene" uid="uid://cawurlgilwvdt" path="res://Scenes/pl_1.tscn" id="2_opbjd"]
+[ext_resource type="PackedScene" uid="uid://dump61mf8qame" path="res://Scenes/pl_2.tscn" id="3_jwvek"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ql73s"]
 size = Vector2(1164.5, 111)
@@ -17,7 +17,7 @@ size = Vector2(40, 40)
 size = Vector2(97, 29)
 
 [node name="Betrayal" type="Node2D" unique_id=1230205893]
-script = ExtResource("1_2l81m")
+script = ExtResource("1_guaeg")
 metadata/_edit_horizontal_guides_ = [-357.0]
 
 [node name="Control" type="Control" parent="." unique_id=1848413437]
@@ -110,9 +110,9 @@ offset_bottom = 7.0
 
 [node name="P2_Spawn" type="Marker2D" parent="." unique_id=380904638]
 
-[node name="Player1" parent="." unique_id=1911303519 instance=ExtResource("2_eue8m")]
+[node name="Player1" parent="." unique_id=1911303519 instance=ExtResource("2_opbjd")]
 
-[node name="Pl_2" parent="." unique_id=1192295756 instance=ExtResource("3_cg2ss")]
+[node name="Pl_2" parent="." unique_id=1192295756 instance=ExtResource("3_jwvek")]
 
 [node name="ExitDoor" type="Area2D" parent="." unique_id=2122908174]
 position = Vector2(566, 35)

@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://cawurlgilwvdt"]
 
-[ext_resource type="Script" uid="uid://bkkwqtn8sybep" path="res://Scripts/pl_1.gd" id="1_giugv"]
+[ext_resource type="Script" uid="uid://bkkwqtn8sybep" path="res://Scripts/CharactersScript/pl_1.gd" id="1_giugv"]
 [ext_resource type="Texture2D" uid="uid://c8gvjveldsut5" path="res://Assests/Characters/Soldier/Soldier with shadows/Soldier_Attack01.png" id="2_chgxw"]
 [ext_resource type="Texture2D" uid="uid://gwyi6vcby47f" path="res://Assests/Characters/Soldier/Soldier with shadows/Soldier_Death.png" id="2_hsbvu"]
 [ext_resource type="Texture2D" uid="uid://bdmcsb25tbvav" path="res://Assests/Characters/Soldier/Soldier with shadows/Soldier_Idle.png" id="3_chgxw"]

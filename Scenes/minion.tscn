@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://0n3awkr3ljup"]
 
-[ext_resource type="Script" uid="uid://cyh52sy074ee4" path="res://minion.gd" id="1_20mgi"]
+[ext_resource type="Script" uid="uid://cyh52sy074ee4" path="res://Scripts/CharactersScript/minion.gd" id="1_20mgi"]
 [ext_resource type="Texture2D" uid="uid://51omgk0y2oj3" path="res://Assests/jr.png" id="1_ifsmd"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_20mgi"]

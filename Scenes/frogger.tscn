@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://uwrlkuf6txen"]
 
-[ext_resource type="Script" uid="uid://b0273vfdk3awv" path="res://Scripts/frogger.gd" id="1_m6kkt"]
+[ext_resource type="Script" uid="uid://b0273vfdk3awv" path="res://Scripts/GameScripts/frogger.gd" id="1_m6kkt"]
 [ext_resource type="Texture2D" uid="uid://doghmovcgeltw" path="res://graphics/map.png" id="2_ntu82"]
 [ext_resource type="PackedScene" uid="uid://cqt4obaphjm2g" path="res://Scenes/player_.tscn" id="3_vnk6a"]
 
