@@ -1,0 +1,182 @@
+[gd_scene format=3 uid="uid://dump61mf8qame"]
+
+[ext_resource type="Texture2D" uid="uid://cm4vvslyd3122" path="res://Assests/DungeonTileset.png" id="1_24qb6"]
+
+[sub_resource type="GDScript" id="GDScript_eg7qc"]
+script/source = "extends CharacterBody2D
+
+var speed = 120.0
+var jump_velocity = -350.0
+var gravity = 980.0
+var health = 100.0
+var fall_speed = 0.0 
+var is_respawning = false 
+var is_in_arena = false
+var target_p1: Node2D
+
+var heal_cooldown = 0.0
+var max_heal_cooldown = 3.0 
+
+@export var p2_spawn_marker: Marker2D
+@export var p2_arena_spawn_marker: Marker2D
+
+func _ready():
+	add_to_group(\"Player2\")
+	target_p1 = get_tree().get_first_node_in_group(\"Player1\")
+	
+	if p2_spawn_marker:
+		global_position = p2_spawn_marker.global_position
+
+func _physics_process(delta):
+	if is_respawning: return
+	
+	if not is_in_arena:
+		if velocity.y > 0: fall_speed = velocity.y
+		else: fall_speed = 0.0
+		if not is_on_floor(): velocity.y += gravity * delta
+		if Input.is_action_just_pressed(\"p2_jump\") and is_on_floor(): velocity.y = jump_velocity
+		
+		var dir = Input.get_axis(\"p2_left\", \"p2_right\")
+		if dir != 0:
+			velocity.x = dir * speed
+			$AnimatedSprite2D.flip_h = dir < 0
+		else:
+			velocity.x = move_toward(velocity.x, 0, speed)
+			
+		# Fall damage triggers the take_damage function
+		if is_on_floor() and fall_speed > 400.0: 
+			take_damage((fall_speed - 400.0) * 0.1)
+			fall_speed = 0.0 
+			
+		move_and_slide()
+		if global_position.y > 1000: die_and_respawn()
+	else:
+		var direction = Input.get_vector(\"p2_left\", \"p2_right\", \"p2_up\", \"p2_down\")
+		velocity = direction * speed
+		if direction.x > 0: $AnimatedSprite2D.flip_h = false
+		elif direction.x < 0: $AnimatedSprite2D.flip_h = true
+		move_and_slide()
+		
+		if target_p1 and target_p1.has_method(\"revive\"):
+			if target_p1.is_down and global_position.distance_to(target_p1.global_position) < 60:
+				if Input.is_action_just_pressed(\"p2_interact\"):
+					target_p1.revive()
+
+	heal_cooldown -= delta
+	if Input.is_action_just_pressed(\"p2_heal\") and heal_cooldown <= 0:
+		if target_p1 and target_p1.has_method(\"heal\") and not target_p1.is_down:
+			target_p1.heal(25) 
+			heal_cooldown = max_heal_cooldown
+
+# --- THE FUNCTION THAT WAS MISSING ---
+func take_damage(amount):
+	health -= amount
+	if health <= 0: 
+		die_and_respawn()
+
+func die_and_respawn():
+	if is_respawning: return
+	is_respawning = true
+	visible = false
+	set_physics_process(false)
+	
+	await get_tree().create_timer(1.0).timeout
+	
+	if is_in_arena:
+		if p2_arena_spawn_marker: global_position = p2_arena_spawn_marker.global_position
+	else:
+		if p2_spawn_marker: global_position = p2_spawn_marker.global_position
+		
+	health = 100.0
+	velocity = Vector2.ZERO
+	visible = true
+	set_physics_process(true)
+	is_respawning = false
+"
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_24qb6"]
+atlas = ExtResource("1_24qb6")
+region = Rect2(128, 160, 16, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_eg7qc"]
+atlas = ExtResource("1_24qb6")
+region = Rect2(144, 160, 16, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4tl73"]
+atlas = ExtResource("1_24qb6")
+region = Rect2(160, 160, 16, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xcgw3"]
+atlas = ExtResource("1_24qb6")
+region = Rect2(176, 160, 16, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0dpqt"]
+atlas = ExtResource("1_24qb6")
+region = Rect2(192, 160, 16, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_x8nkl"]
+atlas = ExtResource("1_24qb6")
+region = Rect2(208, 160, 16, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_rqt26"]
+atlas = ExtResource("1_24qb6")
+region = Rect2(224, 160, 16, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_lmecg"]
+atlas = ExtResource("1_24qb6")
+region = Rect2(240, 160, 16, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vd7pa"]
+atlas = ExtResource("1_24qb6")
+region = Rect2(256, 160, 16, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_v0s4m"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_24qb6")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_eg7qc")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_4tl73")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_xcgw3")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0dpqt")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_x8nkl")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_rqt26")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_lmecg")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_vd7pa")
+}],
+"loop": 2,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ql73s"]
+size = Vector2(12, 18)
+
+[node name="Pl_2" type="CharacterBody2D" unique_id=1192295756]
+script = SubResource("GDScript_eg7qc")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=2017385687]
+position = Vector2(1, -4)
+scale = Vector2(1.5, 1.5)
+sprite_frames = SubResource("SpriteFrames_v0s4m")
+frame_progress = 0.9407789
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=25096771]
+position = Vector2(2, 9)
+shape = SubResource("RectangleShape2D_ql73s")

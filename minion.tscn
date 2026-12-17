@@ -1,0 +1,71 @@
+[gd_scene format=3 uid="uid://0n3awkr3ljup"]
+
+[ext_resource type="Script" uid="uid://cyh52sy074ee4" path="res://minion.gd" id="1_20mgi"]
+[ext_resource type="Texture2D" uid="uid://51omgk0y2oj3" path="res://Assests/jr.png" id="1_ifsmd"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_20mgi"]
+atlas = ExtResource("1_ifsmd")
+region = Rect2(60, 0, 15, 27)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_777tc"]
+atlas = ExtResource("1_ifsmd")
+region = Rect2(15, 0, 15, 27)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_012lr"]
+atlas = ExtResource("1_ifsmd")
+region = Rect2(30, 0, 15, 27)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_haax6"]
+atlas = ExtResource("1_ifsmd")
+region = Rect2(45, 0, 15, 27)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_svhd6"]
+atlas = ExtResource("1_ifsmd")
+region = Rect2(75, 0, 15, 27)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qfl0c"]
+atlas = ExtResource("1_ifsmd")
+region = Rect2(90, 0, 15, 27)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_ql73s"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_20mgi")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_777tc")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_012lr")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_haax6")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_svhd6")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_qfl0c")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_qfl0c")
+}],
+"loop": 0,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ybm34"]
+size = Vector2(14, 22)
+
+[node name="Minion" type="CharacterBody2D" unique_id=948269825]
+collision_layer = 3
+script = ExtResource("1_20mgi")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=276520007]
+sprite_frames = SubResource("SpriteFrames_ql73s")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1072374397]
+position = Vector2(0, -1)
+shape = SubResource("RectangleShape2D_ybm34")

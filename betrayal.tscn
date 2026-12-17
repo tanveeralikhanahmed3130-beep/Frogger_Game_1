@@ -1,0 +1,146 @@
+[gd_scene format=3 uid="uid://ct1dy83wqdbn"]
+
+[ext_resource type="Script" uid="uid://c4x0uck8f3rf6" path="res://betrayal.gd" id="1_2l81m"]
+[ext_resource type="PackedScene" uid="uid://cawurlgilwvdt" path="res://Scenes/pl_1.tscn" id="2_eue8m"]
+[ext_resource type="PackedScene" uid="uid://dump61mf8qame" path="res://Scenes/pl_2.tscn" id="3_cg2ss"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ql73s"]
+size = Vector2(1164.5, 111)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_v0s4m"]
+size = Vector2(38, 40)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_oeq8l"]
+size = Vector2(40, 40)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_sdhfp"]
+size = Vector2(97, 29)
+
+[node name="Betrayal" type="Node2D" unique_id=1230205893]
+script = ExtResource("1_2l81m")
+metadata/_edit_horizontal_guides_ = [-357.0]
+
+[node name="Control" type="Control" parent="." unique_id=1848413437]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="ColorRect" type="ColorRect" parent="Control" unique_id=1324240234]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = 1123.0
+offset_bottom = 616.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.009853507, 0.0035969934, 0.0043560686, 0.6784314)
+
+[node name="Walls" type="Node2D" parent="." unique_id=929966776]
+
+[node name="TopHolder" type="StaticBody2D" parent="Walls" unique_id=722134593]
+position = Vector2(583, -55)
+
+[node name="WallTop" type="CollisionShape2D" parent="Walls/TopHolder" unique_id=533481471]
+position = Vector2(-4, -9)
+shape = SubResource("RectangleShape2D_ql73s")
+
+[node name="BottomHolder" type="StaticBody2D" parent="Walls" unique_id=199923076]
+position = Vector2(581, 718)
+
+[node name="WallBottom" type="CollisionShape2D" parent="Walls/BottomHolder" unique_id=647307225]
+position = Vector2(-11, -6)
+shape = SubResource("RectangleShape2D_ql73s")
+
+[node name="LeftHolder" type="StaticBody2D" parent="Walls" unique_id=2099732876]
+position = Vector2(-47, 334)
+
+[node name="WallLeft" type="CollisionShape2D" parent="Walls/LeftHolder" unique_id=1115861251]
+position = Vector2(-9, 0)
+rotation = 1.5707964
+shape = SubResource("RectangleShape2D_ql73s")
+
+[node name="RightHolder" type="StaticBody2D" parent="Walls" unique_id=955533048]
+position = Vector2(1222, 354)
+
+[node name="WallRight" type="CollisionShape2D" parent="Walls/RightHolder" unique_id=826242045]
+position = Vector2(-10, -18)
+rotation = 1.5707964
+shape = SubResource("RectangleShape2D_ql73s")
+
+[node name="Plate1" type="Area2D" parent="." unique_id=475963446]
+position = Vector2(16, 338)
+
+[node name="ColorRect" type="ColorRect" parent="Plate1" unique_id=203191835]
+offset_left = -15.0
+offset_top = -17.0
+offset_right = 25.0
+offset_bottom = 23.0
+color = Color(0.7651284, 0.5017092, 0.05380764, 1)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Plate1" unique_id=961256626]
+position = Vector2(5, 3)
+shape = SubResource("RectangleShape2D_v0s4m")
+
+[node name="Plate2" type="Area2D" parent="." unique_id=99649678]
+position = Vector2(1150, 346)
+
+[node name="ColorRect" type="ColorRect" parent="Plate2" unique_id=1821211843]
+offset_left = -35.0
+offset_top = -21.0
+offset_right = 5.0
+offset_bottom = 19.0
+color = Color(0.5230969, 0.70396054, 7.70092e-07, 1)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Plate2" unique_id=1252345849]
+position = Vector2(-15, -1)
+shape = SubResource("RectangleShape2D_oeq8l")
+
+[node name="KnifeSpawn" type="Marker2D" parent="." unique_id=381249990]
+position = Vector2(565, 297)
+
+[node name="ColorRect" type="ColorRect" parent="KnifeSpawn" unique_id=601959725]
+offset_left = -2.0
+offset_top = 1.0
+offset_right = 3.0
+offset_bottom = 7.0
+
+[node name="P1_Spawn" type="Marker2D" parent="." unique_id=1805603189]
+
+[node name="P2_Spawn" type="Marker2D" parent="." unique_id=380904638]
+
+[node name="Player1" parent="." unique_id=1911303519 instance=ExtResource("2_eue8m")]
+
+[node name="Pl_2" parent="." unique_id=1192295756 instance=ExtResource("3_cg2ss")]
+
+[node name="ExitDoor" type="Area2D" parent="." unique_id=2122908174]
+position = Vector2(566, 35)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ExitDoor" unique_id=1052230000]
+position = Vector2(38.5, 4.5)
+shape = SubResource("RectangleShape2D_sdhfp")
+
+[node name="UI" type="CanvasLayer" parent="." unique_id=1151065952]
+
+[node name="StatusLabel" type="Label" parent="UI" unique_id=356567061]
+offset_right = 40.0
+offset_bottom = 23.0
+horizontal_alignment = 1
+
+[node name="PromptLabel" type="Label" parent="UI" unique_id=1830549925]
+offset_right = 40.0
+offset_bottom = 23.0
+horizontal_alignment = 1
+vertical_alignment = 2
+
+[node name="EndPanel" type="Panel" parent="UI" unique_id=787917739]
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="ResultLabel" type="Label" parent="UI/EndPanel" unique_id=1710853154]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 23.0
+horizontal_alignment = 1
+vertical_alignment = 1

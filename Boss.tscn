@@ -1,0 +1,93 @@
+[gd_scene format=3 uid="uid://baky53naiwgu5"]
+
+[ext_resource type="Script" uid="uid://crxp50o4s7yb0" path="res://boss.gd" id="1_4jvlg"]
+[ext_resource type="Texture2D" uid="uid://rfpr0w3ltvv0" path="res://Assests/H.png" id="1_dtosr"]
+[ext_resource type="PackedScene" uid="uid://0n3awkr3ljup" path="res://minion.tscn" id="2_paxtu"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4jvlg"]
+atlas = ExtResource("1_dtosr")
+region = Rect2(0, 0, 33, 63)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_paxtu"]
+atlas = ExtResource("1_dtosr")
+region = Rect2(33, 0, 33, 63)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ohn0q"]
+atlas = ExtResource("1_dtosr")
+region = Rect2(66, 0, 33, 63)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_bgi7q"]
+atlas = ExtResource("1_dtosr")
+region = Rect2(99, 0, 33, 63)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_d2uyg"]
+atlas = ExtResource("1_dtosr")
+region = Rect2(132, 0, 33, 63)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7nydw"]
+atlas = ExtResource("1_dtosr")
+region = Rect2(165, 0, 33, 63)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ihc62"]
+atlas = ExtResource("1_dtosr")
+region = Rect2(198, 0, 33, 63)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6a0v0"]
+atlas = ExtResource("1_dtosr")
+region = Rect2(231, 0, 33, 63)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_ql73s"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_4jvlg")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_paxtu")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ohn0q")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_bgi7q")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_d2uyg")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7nydw")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ihc62")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6a0v0")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_4jvlg"]
+size = Vector2(5.6666665, 5.666667)
+
+[node name="Boss" type="CharacterBody2D" unique_id=2050466216]
+collision_layer = 3
+script = ExtResource("1_4jvlg")
+minion_scene = ExtResource("2_paxtu")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1897143273]
+sprite_frames = SubResource("SpriteFrames_ql73s")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1629412717]
+position = Vector2(3.4999998, 1.4999999)
+scale = Vector2(3, 3)
+shape = SubResource("RectangleShape2D_4jvlg")
+
+[node name="HealthBar" type="ProgressBar" parent="." unique_id=1048034989]
+offset_left = -14.0
+offset_top = -46.0
+offset_right = 23.0
+offset_bottom = -19.0
+max_value = 600.0
+rounded = true
