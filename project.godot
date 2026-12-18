@@ -22,6 +22,7 @@ config/icon="res://icon.svg"
 [autoload]
 
 Global="*uid://bp3yta6gi5x7s"
+PauseManager="*uid://dsyrxe7xsiogn"
 
 [display]
 

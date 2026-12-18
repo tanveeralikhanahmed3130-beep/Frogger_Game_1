@@ -1,0 +1,91 @@
+[gd_scene format=3 uid="uid://dwh5g7lp0phpl"]
+
+[ext_resource type="Script" uid="uid://4pmhfwqronoi" path="res://Scripts/main_menu.gd" id="1_28flt"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_06t4h"]
+paragraph_spacing = 1.0
+font_size = 65
+shadow_size = 18
+shadow_color = Color(0.078431375, 0, 0, 0)
+
+[sub_resource type="LabelSettings" id="LabelSettings_7vrkn"]
+font_size = 37
+
+[node name="MainMenu" type="Node2D" unique_id=1943308254]
+
+[node name="Control" type="Control" parent="." unique_id=49669053]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("1_28flt")
+
+[node name="Background" type="ColorRect" parent="Control" unique_id=505935737]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 2.0
+offset_top = 2.0
+offset_right = 1110.0
+offset_bottom = 608.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0.9473266, 0.96955353, 1)
+
+[node name="Title" type="Label" parent="Control" unique_id=1764023156]
+layout_mode = 0
+offset_left = 153.0
+offset_top = 4.0
+offset_right = 1070.0
+offset_bottom = 188.0
+text = "THRESHOLD TO THE TANDEM
+"
+label_settings = SubResource("LabelSettings_06t4h")
+horizontal_alignment = 1
+
+[node name="Subtitle" type="Label" parent="Control" unique_id=49064908]
+layout_mode = 0
+offset_left = 150.0
+offset_top = 144.0
+offset_right = 1077.0
+offset_bottom = 249.0
+text = "A fun Co-op expireince toplay along with your friend
+"
+label_settings = SubResource("LabelSettings_7vrkn")
+horizontal_alignment = 1
+
+[node name="Holder" type="VBoxContainer" parent="Control" unique_id=1245598698]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = 250.0
+offset_top = 189.0
+offset_right = 950.0
+offset_bottom = 639.0
+grow_horizontal = 2
+grow_vertical = 2
+alignment = 1
+
+[node name="Threshold" type="Button" parent="Control/Holder" unique_id=1611355209]
+layout_mode = 2
+text = "Threshold ()"
+
+[node name="Betrayal" type="Button" parent="Control/Holder" unique_id=1958898210]
+layout_mode = 2
+text = "Betrayal()"
+
+[node name="Hide&Seek" type="Button" parent="Control/Holder" unique_id=891327557]
+layout_mode = 2
+text = "Hide&Seek()"
+
+[node name="LanMultiplyer" type="Button" parent="Control/Holder" unique_id=684936328]
+layout_mode = 2
+text = "Lan MultiPlayer()"
+
+[node name="Quit" type="Button" parent="Control/Holder" unique_id=940879308]
+layout_mode = 2
+text = "Uhh Quit  Ig  (meaan guy..)"
